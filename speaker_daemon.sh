@@ -2,7 +2,7 @@
 
 # setup profile defaults
 SPEAKER_PRESET="thor"
-HEADPHONE_PRESET="default.default"
+HEADPHONE_PRESET="default"
 FLATPAK_ID="me.timschneeberger.jdsp4linux"
 LAST_STATE=""
 

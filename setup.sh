@@ -50,7 +50,7 @@ mkdir -p "$DAEMON_FOLDER"
 # put the files where they need to be
 cd "$PRESET_DIR"
 curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/thor.conf > thor.conf
-curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/default.default.conf > default.default.conf
+curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/default.conf > default.conf
 cd "$SYSTEMD_CONFIG"
 curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/jamesdsp-auto.service > jamesdsp-auto.service
 cd "$DAEMON_FOLDER"

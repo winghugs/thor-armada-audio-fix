@@ -29,7 +29,7 @@ systemctl --user disable jamesdsp-auto || true
 
 # kill all the downloaded files
 rm -f "$PRESET_DIR/thor.conf"
-rm -f "$PRESET_DIR/default.default.conf"
+rm -f "$PRESET_DIR/default.conf"
 rm -f "$SYSTEMD_CONFIG/jamesdsp-auto.service"
 rm -rf "$DAEMON_FOLDER"
 
