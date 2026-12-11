@@ -30,6 +30,7 @@ CURRENT_DIR="$(pwd)"
 PRESET_DIR="$HOME/.var/app/me.timschneeberger.jdsp4linux/config/jamesdsp/presets/"
 SYSTEMD_CONFIG="$HOME/.config/systemd/user/"
 DAEMON_FOLDER="$HOME/.config/jdspthorfix/"
+OS=$(head -1 /etc/os-release | grep -i pocknix)
 
 # install jamesDSP as a user
 flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -52,7 +53,11 @@ cd "$PRESET_DIR"
 curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/thor.conf > thor.conf
 curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/default.conf > default.conf
 cd "$SYSTEMD_CONFIG"
-curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/jamesdsp-auto.service > jamesdsp-auto.service
+if [[ "$OS" != "" ]]; then
+	curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/jamesdsp-auto.service-pocknix > jamesdsp-auto.service
+else
+	curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/jamesdsp-auto.service > jamesdsp-auto.service
+fi
 cd "$DAEMON_FOLDER"
 curl https://raw.githubusercontent.com/winghugs/thor-armada-audio-fix/refs/heads/main/speaker_daemon.sh > speaker_daemon.sh
 chmod +x speaker_daemon.sh
